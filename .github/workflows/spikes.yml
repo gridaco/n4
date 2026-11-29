@@ -38,7 +38,7 @@ jobs:
           cargo test --locked -p n4-engine --no-default-features --lib project::
           cargo test --locked -p n4-engine --no-default-features --lib render::image::tests
           cargo test --locked -p n4-engine --no-default-features --lib media::
-          engine/target/debug/n4 validate examples/signal-atlas
+          for project in examples/*/composition.n4; do engine/target/debug/n4 validate "$(dirname "$project")"; done
       - name: Build the Electron harness and check its headless timeline
         working-directory: spikes/host
         run: |
