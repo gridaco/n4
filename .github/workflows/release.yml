@@ -1,0 +1,15 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  placeholder:
+    name: Release setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Report release status
+        run: echo "N4 release packaging and publishing are not configured yet."
