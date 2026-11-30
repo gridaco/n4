@@ -20,14 +20,14 @@ jobs:
           init-shell: bash
       - name: Build and package the reader
         shell: bash -el {0}
-        working-directory: spikes
         run: |
           set -eu
           test "$(uname -m)" = arm64
           export OPENUSD_DIR="$CONDA_PREFIX"
+          python3 -B fixtures/usd/seam.usdz.py
           cargo build --release --locked -p nothing-openusd --features require-sdk --example inspect_stage
           mkdir -p "$RUNNER_TEMP/transfer"
-          python3 spatial/openusd/tools/package_macos.py engine/target/release/examples/inspect_stage "$OPENUSD_DIR" "$RUNNER_TEMP/transfer/reader"
+          python3 adapters/openusd/tools/package_macos.py target/release/examples/inspect_stage "$OPENUSD_DIR" "$RUNNER_TEMP/transfer/reader"
           cp examples/field-unit/assets/field.usdc "$RUNNER_TEMP/transfer/"
           "$RUNNER_TEMP/transfer/reader/bin/inspect_stage" "$RUNNER_TEMP/transfer/field.usdc" /World/Recorder > "$RUNNER_TEMP/transfer/expected.txt"
           grep -Fx 'slot /World/_materials/Display' "$RUNNER_TEMP/transfer/expected.txt"
