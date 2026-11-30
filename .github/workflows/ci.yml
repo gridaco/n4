@@ -10,6 +10,33 @@ permissions:
   contents: read
 
 jobs:
+  portable:
+    name: Portable checks (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Test the format and SDK-free USD adapter
+        run: cargo test --locked --no-default-features -p n4-format -p nothing-openusd
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install pinned pnpm
+        shell: bash
+        run: npm install --global "$(node -p 'require("./package.json").packageManager')"
+      - name: Build the Electron harness and test the editor kit
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+          pnpm test
+
   headless:
     runs-on: macos-15
     timeout-minutes: 45
