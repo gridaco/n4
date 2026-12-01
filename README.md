@@ -1,13 +1,18 @@
 # N4
 
-N4 is a native video editing engine incubating in [Grida’s nothing project](https://github.com/gridaco/nothing). A film is a folder of editable text and assets. The CLI, SDL player, and Electron reference app open the same project. The contributor alpha targets Apple Silicon Macs with Metal.
+> [!IMPORTANT]
+> N4 development has moved to [gridaco/nothing](https://github.com/gridaco/nothing).
+> Follow the [import into `n4/`](https://github.com/gridaco/nothing/pull/152) and use the [N4 issue tracker](https://github.com/gridaco/nothing/issues?q=is%3Aissue+label%3An4) for new work.
+> This standalone repository preserves the original N4 history.
 
-## Run the first film
+N4 is a native video editing engine. A film is a folder of editable text and assets. The CLI, SDL player, and Electron reference app open the same project. The contributor alpha targets Apple Silicon Macs with Metal.
+
+## Run the standalone version
 
 Install the Xcode Command Line Tools, Rust through [rustup](https://rustup.rs/), and Homebrew.
 
 ```sh
-git clone --branch spikes https://github.com/gridaco/n4.git
+git clone https://github.com/gridaco/n4.git
 cd n4
 brew install just ffmpeg sdl2 webp
 just demo
